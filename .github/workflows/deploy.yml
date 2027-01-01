@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install
+      - run: npm install      
+      - run: grep -rh -A14 -E "classifyAmmoraV4ExactInputFill|quoteExactInputAtBlock|TerminalDust" node_modules/@ammora-protocol/sdk --include=*.d.ts --include=*.d.mts | head -150
       - run: npm run build -- --base=/bank-dvd/
       - uses: actions/upload-pages-artifact@v3
         with:
