@@ -1,0 +1,4 @@
+{"name":"bank-dvd","private":true,"type":"module",
+"scripts":{"dev":"vite","build":"tsc --noEmit && vite build"},
+"dependencies":{"@ammora-protocol/sdk":"0.4.4","viem":"2.55.18"},
+"devDependencies":{"typescript":"5.9.2","vite":"6.3.5"}}
