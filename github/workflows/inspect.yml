@@ -1,0 +1,11 @@
+name: inspect
+on:
+  push:
+    paths: [.github/workflows/inspect.yml]
+  workflow_dispatch:
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm install --ignore-scripts @ammora-protocol/sdk@0.4.4 viem@2.55.18
+      - run: grep -rh -A14 -E "classifyAmmoraV4ExactInputFill|quoteExactInputAtBlock|TerminalDust" node_modules/@ammora-protocol/sdk --include=*.d.ts --include=*.d.mts | head -150
