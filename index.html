@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bank dvd</title>
+<style>
+:root{--bg:#e9efe9;--ink:#12261f;--card:#fbfdfb;--line:#9db3a6;--go:#14634a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1c18;--ink:#e3efe8;--card:#172923;--line:#42594e;--go:#5cc79f}}
+body{margin:0 auto;max-width:760px;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{font:700 2.6rem/1 Georgia,serif;border-bottom:4px double var(--line);padding-bottom:12px}
+section{background:var(--card);border:1px solid var(--line);padding:16px;margin:16px 0}
+input,select,button{font:inherit;padding:8px;margin:4px 4px 4px 0;border:1px solid var(--line);background:var(--card);color:inherit;max-width:100%}
+button{border-color:var(--go);color:var(--go);font-weight:600;cursor:pointer}button:disabled{opacity:.4}
+pre{white-space:pre-wrap;word-break:break-all;font-size:.82rem}progress{width:100%}
+</style></head><body>
+<h1 id="brand"></h1><button id="connect">Connect wallet</button> <span id="who">Not connected</span>
+<section><h2>Launch configuration</h2><input id="cfgId" placeholder="Approved Config ID"><button id="addCfg">Add</button><br>
+<select id="cfg"></select><pre id="cfgInfo">No approved Config loaded.</pre></section>
+<section><h2>Create a token</h2><input id="name" placeholder="Token name"><input id="symbol" placeholder="Symbol"><input id="uri" placeholder="ipfs://… metadata URI"><button id="create">Preview launch</button></section>
+<section><h2>Trade on the curve</h2><input id="curve" placeholder="Curve address" size="44"><br><select id="side"><option value="buy">Buy with quote token</option><option value="sell">Sell launch token</option></select><input id="amount" placeholder="Amount"><input id="slip" value="0.5" size="4" aria-label="Slippage percent">% slippage<br><button id="trade">Quote and preview</button><button id="wrap">Preview ETH → WETH wrap of this amount</button></section>
+<section><h2>Graduation</h2><button id="grad">Refresh</button><button id="migrate">Preview migration</button><progress id="bar" max="100" value="0"></progress><pre id="gradInfo">Enter a curve address above.</pre></section>
+<section aria-live="polite"><h2>Transaction preview</h2><pre id="plan">Nothing to sign.</pre><label><input type="checkbox" id="ok"> I reviewed this plan and its fees</label><br><button id="send" disabled>Request wallet signature</button><pre id="log"></pre></section>
+<script type="module" src="/main.ts"></script></body></html>
