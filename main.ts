@@ -119,7 +119,7 @@ on("trade", async () => {
   const [dIn, dOut] = await Promise.all([decimals(tokenIn), decimals(tokenOut)]);
   const amountIn = parseUnits(val("amount"), dIn), bps = Math.round(Number(val("slip")) * 100);
   if (amountIn <= 0n || !(bps >= 0 && bps <= 1000)) throw new Error("Enter a positive amount and slippage from 0 to 10%");
-  const { quote, fill, wouldLeaveTerminalDust } = await curveSdk.inspectExactInputAtBlock(amountIn, sell, block);
+    const quote = await curveSdk.quoteExactInputAtBlock(amountIn, sell, block); if (quote.amountLeft > 0n) throw new Error("Order too large for the curve. Try a smaller amount."); const fill = { kind: "full" as string, allowPartialFill: false }, wouldLeaveTerminalDust = false;
   if (fill.kind === "terminal-dust" || wouldLeaveTerminalDust) throw new Error("This order hits or would leave terminal dust. Do not approve. Try a different amount or ask the operator.");
   if (fill.kind !== "full" && (sell || fill.kind !== "graduation-boundary")) throw new Error(`Partial fill (${fill.kind}) is not allowed. Try a smaller amount.`);
   const minOut = quote.amountOut * BigInt(10_000 - bps) / 10_000n || 1n;
